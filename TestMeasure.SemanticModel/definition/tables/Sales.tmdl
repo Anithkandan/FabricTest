@@ -1,0 +1,62 @@
+table Sales
+	lineageTag: 5bfac9c1-f24f-4a56-945e-1292f153edf2
+	sourceLineageTag: [dbo].[Sales]
+
+	column SaleID
+		dataType: int64
+		formatString: 0
+		lineageTag: 469e38d8-1f9b-4c93-b2be-c9a3ee36c951
+		sourceLineageTag: SaleID
+		summarizeBy: count
+		sourceColumn: SaleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 604cd560-eeb9-4d1d-9cdd-1a9e8f73dc56
+		sourceLineageTag: SaleDate
+		summarizeBy: none
+		sourceColumn: SaleDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 20628da7-e092-4891-af9e-31cc068eea58
+		sourceLineageTag: Product
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d24fc69-2537-4029-ae19-94ae8aa858f5
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 918def02-c5ea-40d4-93f0-ce163c4bb368
+		sourceLineageTag: UnitPrice
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition Sales = entity
+		mode: directLake
+		source
+			entityName: Sales
+			schemaName: dbo
+			expressionSource: 'DirectLake - testsemantic'
+

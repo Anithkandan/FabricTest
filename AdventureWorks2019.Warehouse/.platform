@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "AdventureWorks2019"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "60047e0c-d5e0-b8a0-4cb3-8cb41eef9889"
+  }
+}
